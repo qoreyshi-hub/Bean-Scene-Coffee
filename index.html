@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style/app.css" />
+    <link
+      rel="icon"
+      type="images/png"
+      href="images/coffee-beans-favicon.png"
+      class="text-amber-500"
+    />
+    <title>Bean Scene | Coffee</title>
+  </head>
+  <body class="font-PlayfairDisplay-Regular">
+    <!-- icons -->
+    <svg class="hidden" id="icons">
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        id="bars-3"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+        />
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        id="x-mark"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 18 18 6M6 6l12 12"
+        />
+      </symbol>
+      <symbol
+        width="84"
+        height="62"
+        viewBox="0 0 84 62"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        id="wilgo"
+      >
+        <path
+          d="M20.46 61.3799C16.94 61.3799 13.86 60.7199 11.22 59.3999C8.58001 57.9333 6.45334 56.0266 4.84001 53.6799C3.37334 51.3333 2.20001 48.5466 1.32001 45.3199C0.440008 42.0933 8.09133e-06 38.7199 8.09133e-06 35.1999C8.09133e-06 28.0133 1.83334 21.2666 5.50001 14.9599C9.31334 8.65327 15.18 3.6666 23.1 -7.12872e-05L25.08 3.95993C20.9733 5.8666 17.3067 8.65327 14.08 12.3199C11 15.8399 9.16668 19.5799 8.58001 23.5399C7.70001 26.6199 7.62668 29.6266 8.36001 32.5599C11.5867 29.0399 15.9133 27.2799 21.34 27.2799C26.3267 27.2799 30.4333 28.8199 33.66 31.8999C36.8867 34.8333 38.5 38.9399 38.5 44.2199C38.5 49.3533 36.8133 53.5333 33.44 56.7599C30.0667 59.8399 25.74 61.3799 20.46 61.3799ZM65.78 61.3799C62.26 61.3799 59.18 60.7199 56.54 59.3999C53.9 57.9333 51.7733 56.0266 50.16 53.6799C48.6933 51.3333 47.52 48.5466 46.64 45.3199C45.76 42.0933 45.32 38.7199 45.32 35.1999C45.32 28.0133 47.1533 21.2666 50.82 14.9599C54.6333 8.65327 60.5 3.6666 68.42 -7.12872e-05L70.4 3.95993C66.2933 5.8666 62.6267 8.65327 59.4 12.3199C56.32 15.8399 54.4867 19.5799 53.9 23.5399C53.02 26.6199 52.9467 29.6266 53.68 32.5599C56.9067 29.0399 61.2333 27.2799 66.66 27.2799C71.6467 27.2799 75.7533 28.8199 78.98 31.8999C82.2067 34.8333 83.82 38.9399 83.82 44.2199C83.82 49.3533 82.1333 53.5333 78.76 56.7599C75.3867 59.8399 71.06 61.3799 65.78 61.3799Z"
+          fill="#603809"
+        />
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 20 20"
+        id="facebook"
+      >
+        <path
+          fill="currentColor"
+          d="M10 .4C4.698.4.4 4.698.4 10s4.298 9.6 9.6 9.6s9.6-4.298 9.6-9.6S15.302.4 10 .4m2.274 6.634h-1.443c-.171 0-.361.225-.361.524V8.6h1.805l-.273 1.486H10.47v4.461H8.767v-4.461H7.222V8.6h1.545v-.874c0-1.254.87-2.273 2.064-2.273h1.443z"
+        />
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        id="instagram"
+        viewBox="0 0 1000 1000"
+      >
+        <path
+          fill="currentColor"
+          d="M603.575 510.854c0-54.044-44.172-98.02-98.463-98.02c-54.285 0-98.455 43.977-98.455 98.02c0 54.058 44.17 98.026 98.455 98.026c54.291 0 98.463-43.968 98.463-98.026M749.855.602H250.142C112.465.602.456 112.124.456 249.199v69.266h367.413c38.769-27.496 86.118-43.739 137.243-43.739s98.48 16.243 137.251 43.739H999.54v-69.266C999.54 112.123 887.531.602 749.855.602m101.12 236.435c0 15.191-12.48 27.622-27.743 27.622h-85.72c-15.261 0-27.743-12.431-27.743-27.622v-85.352c0-15.19 12.481-27.622 27.743-27.622h85.72c15.262 0 27.743 12.43 27.743 27.622zM742.287 510.854c0 130.215-106.402 236.133-237.176 236.133c-130.778 0-237.17-105.918-237.17-236.133c0-35.848 8.11-69.845 22.532-100.318H.456v340.263c0 137.085 112.009 248.597 249.686 248.597h499.714c137.676 0 249.685-111.513 249.685-248.597V410.536H719.755c14.422 30.473 22.532 64.47 22.532 100.318"
+        />
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        id="youtube"
+        viewBox="0 0 24 24"
+      >
+        <path
+          fill="currentColor"
+          d="M19.67 8.14a2 2 0 0 0-1.42-1.43A48 48 0 0 0 12 6.38a48 48 0 0 0-6.25.33a2 2 0 0 0-1.42 1.43A21.3 21.3 0 0 0 4 12a21.4 21.4 0 0 0 .33 3.88a2 2 0 0 0 1.42 1.4a48 48 0 0 0 6.25.33a48 48 0 0 0 6.25-.33a2 2 0 0 0 1.42-1.4A21.4 21.4 0 0 0 20 12a21.3 21.3 0 0 0-.33-3.86m-9.31 6.25V9.63L14.55 12l-4.19 2.38Z"
+        />
+      </symbol>
+      <symbol
+        xmlns="http://www.w3.org/2000/svg"
+        id="twitter"
+        viewBox="0 0 20 20"
+      >
+        <path
+          fill="currentColor"
+          d="M17.316 6.246q.011.244.011.488c0 4.99-3.797 10.742-10.74 10.742c-2.133 0-4.116-.625-5.787-1.697a7.58 7.58 0 0 0 5.588-1.562a3.78 3.78 0 0 1-3.526-2.621a3.86 3.86 0 0 0 1.705-.065a3.78 3.78 0 0 1-3.028-3.703v-.047a3.8 3.8 0 0 0 1.71.473a3.775 3.775 0 0 1-1.168-5.041a10.72 10.72 0 0 0 7.781 3.945a3.8 3.8 0 0 1-.097-.861a3.773 3.773 0 0 1 3.774-3.773a3.77 3.77 0 0 1 2.756 1.191a7.6 7.6 0 0 0 2.397-.916a3.8 3.8 0 0 1-1.66 2.088a7.6 7.6 0 0 0 2.168-.594a7.6 7.6 0 0 1-1.884 1.953"
+        />
+      </symbol>
+    </svg>
+    <!-- header -->
+    <header class="relative BgCover pt-[21px] pb-29 z-50">
+      <!-- headBgCover -->
+
+      <!-- Logo && Nav && Login -->
+      <section class="">
+        <div class="container container-base">
+          <div class="flex items-center justify-between text-white">
+            <!-- Logo -->
+            <span
+              class="fixed sm:static sm:left-0 left-3 sm:top-0 top-4 bg-amber-800 sm:bg-transparent px-2 rounded-sm text-2xl md:text-3xl lg:text-[35px] font-ClickerScript-Regular"
+              >Bean Scene</span
+            >
+            <!-- Nav -->
+            <ul
+              class="hidden sm:flex items-center gap-x-7 lg:gap-x-15 text-sm font-PlayfairDisplay-Medium"
+            >
+              <li>
+                <a href="#">Home</a>
+              </li>
+              <li>
+                <a href="#">Menu</a>
+              </li>
+              <li>
+                <a href="#">About Us</a>
+              </li>
+              <li>
+                <a href="#">Contact Us</a>
+              </li>
+            </ul>
+
+            <!-- Login -->
+            <div
+              class="hidden sm:flex items-center gap-x-3.5 md:gap-[35px] child:block child:text-sm"
+            >
+              <a href="#" class="relative signIn">Sign In</a>
+              <a
+                href="#"
+                style="display: flex"
+                class="items-center justify-center w-[100px] h-10 md:h-12 rounded-3xl bg-yellowNormal text-blackNormal"
+                >SingUp</a
+              >
+            </div>
+            <!-- Nav icon toggle for mobile -->
+            <svg
+              class="fixed right-3 top-5 bg-amber-800 rounded-sm navIocn sm:hidden w-7 h-7"
+            >
+              <use href="#bars-3"></use>
+            </svg>
+            <svg
+              class="fixed right-3 top-5 bg-amber-800 rounded-sm x-mark hidden sm:hidden w-7 h-7"
+            >
+              <use href="#x-mark"></use>
+            </svg>
+            <nav
+              class="nav fixed top-0 -left-50 bottom-0 w-50 bg-[#6d502ae6] py-5 px-4 text-white transition-all"
+            >
+              <!-- nav toggle title -->
+              <div>
+                <h2
+                  class="font-ClickerScript-Regular text-2xl border-b border-white pb-4"
+                >
+                  Bean Scene
+                </h2>
+                <div class="py-4 px-4">
+                  <ul
+                    class="space-y-4 child:border-b child:border-white child:pb-2"
+                  >
+                    <li>
+                      <a href="#">Home</a>
+                    </li>
+                    <li>
+                      <a href="#"> Menu</a>
+                    </li>
+                    <li>
+                      <a href="#">About Us</a>
+                    </li>
+                    <li>
+                      <a href="#">Contact Us</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <!-- login link -->
+              <div class="child:block space-y-2">
+                <a href="#">Sign in</a>
+                <a href="#">SignUp</a>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </section>
+      <!-- Title && caption -->
+      <section class="mt-29">
+        <div class="container container-base text-white">
+          <p
+            class="text-sm xs:text-base sm:text-[22px] font-PlayfairDisplay-Medium"
+          >
+            We’ve got your morning covered with
+          </p>
+          <h1
+            class="text-[140px] xs:text-[180px] sm:text-[220px] font-ClickerScript-Regular"
+          >
+            Coffee
+          </h1>
+          <p
+            class="text-sm xs:text-base sm:text-xl max-w-[527px] leading-[1.34]"
+          >
+            It is best to start your day with a cup of coffee. Discover the best
+            flavours coffee you will ever have. We provide the best for our
+            customers.
+          </p>
+          <a href="#" class="button mt-5">Order Now</a>
+        </div>
+      </section>
+      <div
+        class="absolute top-0 right-0 bottom-0 left-0 BgHeaderCover -z-1"
+      ></div>
+    </header>
+    <!-- main -->
+    <main class="">
+      <!-- Introducing coffee -->
+      <section class="mt-10 lg:mt-[82px] relative">
+        <!-- content -->
+        <div
+          class="container container-base flex flex-col md:flex-row items-center justify-between space-x-5"
+        >
+          <!-- left content -->
+          <div class="w-full md:w-1/2">
+            <h3
+              class="font-PlayfairDisplay-Bold text-2xl md:text-[30px] lg:text-[38px] xl:text-[54px] text-secondaryColor"
+            >
+              Discover the best coffee
+            </h3>
+            <p
+              class="text-base lg:text-lg xl:text-xl text-primaryText line-clamp-4 lg:line-clamp-none"
+            >
+              Bean Scene is a coffee shop that provides you with quality coffee
+              that helps boost your productivity and helps build your mood.
+              Having a cup of coffee is good, but having a cup of real coffee is
+              greater. There is no doubt that you will enjoy this coffee more
+              than others you have ever tasted.
+            </p>
+            <a href="#" class="h-[484px] button mt-5 md:mt-7">Learn More</a>
+          </div>
+          <!-- right content -->
+          <img
+            src="images/cup-coffee-out-coffee.png"
+            alt="Cup coffe"
+            class="w-full md:w-1/2 xl:h-[484px]"
+          />
+        </div>
+        <!-- coffee branch -->
+        <img
+          src="images/coffee_blast-left.png"
+          alt="Coffee blast"
+          class="hidden lg:block absolute bottom-[-80px]"
+        />
+      </section>
+      <!-- Different types of coffee -->
+      <section>
+        <div class="container container-base text-center">
+          <!-- Title && Caption -->
+          <h2
+            class="font-PlayfairDisplay-Bold text-2xl md:text-[30px] lg:text-[38px] xl:text-[54px] text-secondaryColor"
+          >
+            Enjoy a new blend of coffee style
+          </h2>
+          <p class="text-base lg:text-lg xl:text-xl text-primaryText mt-4">
+            Explore all flavours of coffee with us. There is always a new cup
+            worth experiencing
+          </p>
+          <!-- Different types of coffee -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 text-center gap-x-5 gap-y-10 mt-8"
+          >
+            <div
+              class="relative child:block bg-[#FFF9F1] border border-[#F9C06A]"
+            >
+              <img
+                src="images/Cappuccino.png"
+                alt="Cappuccino"
+                class="block w-full"
+              />
+              <h5
+                class="font-PlayfairDisplay-Bold text-[22px] text-secondaryColor mt-3.5"
+              >
+                Cappuccino
+              </h5>
+              <span class="text-primaryText mx-1.5">Coffee 50% | Milk 50%</span>
+              <span
+                class="font-PlayfairDisplay-Bold text-lg text-secondaryColor h-18"
+                >$8.50</span
+              >
+              <a
+                href="#"
+                class="absolute right-0 -bottom-5 left-0 mx-auto mt-[18px] button"
+                >Order Now</a
+              >
+            </div>
+            <div
+              class="relative child:block bg-[#FFF9F1] border border-[#F9C06A]"
+            >
+              <img
+                src="images/Chai-Latte.png"
+                alt="Chai Latte"
+                class="block w-full"
+              />
+              <h5
+                class="font-PlayfairDisplay-Bold text-[22px] text-secondaryColor mt-3.5"
+              >
+                Chai Latte
+              </h5>
+              <span class="text-primaryText mx-1.5">Coffee 50% | Milk 50%</span>
+              <span
+                class="font-PlayfairDisplay-Bold text-lg text-secondaryColor h-18"
+                >$8.50</span
+              >
+              <a
+                href="#"
+                class="absolute right-0 -bottom-5 left-0 mx-auto mt-[18px] button"
+                >Order Now</a
+              >
+            </div>
+            <div
+              class="relative child:block bg-[#FFF9F1] border border-[#F9C06A]"
+            >
+              <img
+                src="images/Macchiato.png"
+                alt="Macchiato"
+                class="block w-full"
+              />
+              <h5
+                class="font-PlayfairDisplay-Bold text-[22px] text-secondaryColor mt-3.5"
+              >
+                Macchiato
+              </h5>
+              <span class="text-primaryText mx-1.5">Coffee 50% | Milk 50%</span>
+              <span
+                class="font-PlayfairDisplay-Bold text-lg text-secondaryColor h-18"
+                >$8.50</span
+              >
+              <a
+                href="#"
+                class="absolute right-0 -bottom-5 left-0 mx-auto mt-[18px] button"
+                >Order Now</a
+              >
+            </div>
+            <div
+              class="relative child:block bg-[#FFF9F1] border border-[#F9C06A]"
+            >
+              <img
+                src="images/Expresso.png"
+                alt="Expresso"
+                class="block w-full"
+              />
+              <h5
+                class="font-PlayfairDisplay-Bold text-[22px] text-secondaryColor mt-3.5"
+              >
+                Expresso
+              </h5>
+              <span class="text-primaryText mx-1.5">Coffee 50% | Milk 50%</span>
+              <span
+                class="font-PlayfairDisplay-Bold text-lg text-secondaryColor h-18"
+                >$8.50</span
+              >
+              <a
+                href="#"
+                class="absolute right-0 -bottom-5 left-0 mx-auto mt-[18px] button"
+                >Order Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Different coffee -->
+      <section class="mt-20 relative">
+        <!-- coffee blast left -->
+        <img
+          src="images/coffee_blast-right.png"
+          alt="coffee blast"
+          class="absolute right-0 -top-40 hidden lg:block"
+        />
+        <div class="container container-base text-center">
+          <!-- title && caption -->
+          <div>
+            <h2
+              class="font-PlayfairDisplay-Bold text-2xl md:text-[30px] lg:text-[38px] xl:text-[54px] text-secondaryColor"
+            >
+              Why are we different?
+            </h2>
+            <p class="text-base lg:text-lg xl:text-xl text-primaryText mt-4">
+              We don’t just make your coffee, we make your day!
+            </p>
+          </div>
+          <!-- items -->
+          <div
+            class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 child:flex child:flex-col child:items-center child:justify-center child:p-9"
+          >
+            <div
+              class="bg-[#FFF9F1] border border-[#F9C06A] md:hover:bg-[#FFEED8] transition-colors"
+            >
+              <img
+                src="images/coffee-beans-1.png"
+                alt="Coffee beans"
+                class=""
+              />
+              <h4
+                class="font-PlayfairDisplay-Bold text-[28px] text-secondaryColor mt-6 mb-2"
+              >
+                Supreme Beans
+              </h4>
+              <p class="text-xl text-primaryText">
+                Beans that provides great taste
+              </p>
+            </div>
+            <div
+              class="bg-[#FFF9F1] border border-[#F9C06A] md:hover:bg-[#FFEED8] transition-colors"
+            >
+              <img
+                src="images/coffee-beans-1.png"
+                alt="Coffee beans"
+                class=""
+              />
+              <h4
+                class="font-PlayfairDisplay-Bold text-[28px] text-secondaryColor mt-6 mb-2"
+              >
+                Supreme Beans
+              </h4>
+              <p class="text-xl text-primaryText">
+                Beans that provides great taste
+              </p>
+            </div>
+            <div
+              class="bg-[#FFF9F1] border border-[#F9C06A] md:hover:bg-[#FFEED8] transition-colors"
+            >
+              <img
+                src="images/coffee-beans-1.png"
+                alt="Coffee beans"
+                class=""
+              />
+              <h4
+                class="font-PlayfairDisplay-Bold text-[28px] text-secondaryColor mt-6 mb-2"
+              >
+                Supreme Beans
+              </h4>
+              <p class="text-xl text-primaryText">
+                Beans that provides great taste
+              </p>
+            </div>
+            <div
+              class="bg-[#FFF9F1] border border-[#F9C06A] md:hover:bg-[#FFEED8] transition-colors"
+            >
+              <img
+                src="images/coffee-beans-1.png"
+                alt="Coffee beans"
+                class=""
+              />
+              <h4
+                class="font-PlayfairDisplay-Bold text-[28px] text-secondaryColor mt-6 mb-2"
+              >
+                Supreme Beans
+              </h4>
+              <p class="text-xl text-primaryText">
+                Beans that provides great taste
+              </p>
+            </div>
+          </div>
+          <!-- join us -->
+          <div class="mt-8">
+            <p class="text-xl text-primaryText">
+              Great ideas start with great coffee, Lets help you achieve that
+            </p>
+            <h5 class="font-PlayfairDisplay-Bold text-3xl text-secondaryColor">
+              Get started today.
+            </h5>
+            <a href="#" class="button mx-auto mt-6">Join Us</a>
+          </div>
+        </div>
+      </section>
+      <!-- chance mrning -->
+      <section class="relative BgMainImage w-full h-[588px] mt-24">
+        <div class="bgMainCover"></div>
+        <!-- content right: title && caption && button -->
+        <div
+          class="container container-base flex justify-between md:space-x-24 lg:space-x-[225px]"
+        >
+          <div
+            class="space-y-[22px] text-white z-30 text-center sm:text-left mt-40"
+          >
+            <h4
+              class="font-PlayfairDisplay-Bold text-3xl sm:text-4xl md:text-[40px] xl:text-[54px]"
+            >
+              Get a chance to have an Amazing morning
+            </h4>
+            <p class="max-w-[410px] text-xl">
+              We are giving you are one time opportunity to experience a better
+              life with coffee.
+            </p>
+            <a href="#" class="button mx-auto sm:mx-0">Order Now</a>
+          </div>
+          <!-- image cup -->
+          <img
+            src="images/cup.png"
+            alt="Cappuccino"
+            class="hidden sm:block md:mt-20 max-w-[300px] z-30"
+          />
+        </div>
+        <img
+          src="images/coffee_bean.png"
+          alt="Coffee bean"
+          class="absolute right-0 bottom-0 z-10"
+        />
+      </section>
+      <!-- Our coffee profection -->
+      <section class="mt-16 relative">
+        <img
+          src="images/coffee_blast-right.png"
+          alt="Coffee beans"
+          class="hidden lg:block z-10 absolute right-0"
+        />
+        <div class="container container-base">
+          <!-- title && caption -->
+          <div class="text-center">
+            <h2
+              class="font-PlayfairDisplay-Bold text-2xl md:text-[30px] lg:text-[38px] xl:text-[54px] text-secondaryColor"
+            >
+              Our coffee perfection feedback
+            </h2>
+            <p class="text-primaryText text-base lg:text-lg xl:text-xl">
+              Our customers has amazing things to say about us
+            </p>
+          </div>
+          <!-- manager Johnny thoomas-->
+
+          <div
+            class="relative max-w-[980px] mx-auto px-3 md:px-7 mt-[45px] bg-[#FFF9F1] border border-[#F9C06A] pt-[54px]"
+          >
+            <!-- svg -->
+            <svg class="w-[90px] h-[66px]">
+              <use href="#wilgo"></use>
+            </svg>
+
+            <div class="mt-9 text-center sm:px-[40px] md:px-[70px]">
+              <p
+                class="font-PlayfairDisplay-SemiBold text-sm md:text-lg lg:text-xl line-clamp-5 sm:line-clamp-none text-primaryText"
+              >
+                Lorem Ipsum is simply dummy text of the printing and typesetting
+                industry. Lorem Ipsum has been the industry's standard dummy
+                text ever since the 1500s, when an unknown printer took a galley
+                of type and scrambled it to make a type specimen book. It has
+                survived not only five centuries, but also the leap into
+                electronic typesetting, remaining essentially unchanged. It was
+                popularised in the 1960s with the release of Letraset.....
+              </p>
+              <h5
+                class="font-PlayfairDisplay-Bold text-2xl sm:text-[32px] text-secondaryColor mt-7"
+              >
+                Jonny Thomas
+              </h5>
+              <p class="text-base sm:text-xl text-primaryText mt-1 pb-[100px]">
+                Project Manager
+              </p>
+              <img
+                src="images/johnney-thomas.png"
+                alt="Johnny thomas"
+                class="absolute right-0 -bottom-[72px] left-0 mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- footer -->
+    <footer class="mt-[138px]">
+      <!-- latest news -->
+      <section class="relative BgMainImage h-[374px]">
+        <!-- cover -->
+        <div
+          class="absolute top-0 right-0 bottom-0 left-0 bgMainCover -z-10"
+        ></div>
+        <!-- subscribe && latest news -->
+        <div
+          class="container container-base flex flex-col items-center text-white z-50"
+        >
+          <h4
+            class="font-PlayfairDisplay-Bold text-2xl pt-20 md:text-[30px] lg:text-[38px] xl:text-[54px]"
+          >
+            Subscribe to get the Latest News
+          </h4>
+          <p class="text-xl mt-4">
+            Don’t miss out on our latest news, updates, tips and special offers
+          </p>
+          <form
+            action="#"
+            class="max-w-[642px] w-full h-14 xs:h-[66px] bg-white rounded-sm flex items-center overflow-hidden mt-[26px]"
+          >
+            <input
+              type="text"
+              placeholder="Enter your mail"
+              class="h-full w-full px-[26px] py-4 text-base sm:text-xl text-[#000000] outline-none"
+            />
+            <button
+              type="submit"
+              class="flex items-center justify-center w-[137px] h-[66px] font-PlayfairDisplay-Bold text-base sm:text-[22px] bg-[#F9C06A] text-secondaryColor"
+            >
+              Suscribe
+            </button>
+          </form>
+        </div>
+      </section>
+      <!-- Logo && About && contact us &&  company -->
+      <section class="relative w-full min-h-[492px] bg-secondaryColor z-30">
+        <div
+          class="container container-base flex justify-between gap-8 flex-wrap xl:gap-[66px]"
+        >
+          <!-- logo && social media -->
+          <div class="text-white space-y-5 pt-18">
+            <h5 class="font-ClickerScript-Regular text-[54px]">Bean Scene</h5>
+            <p class="text-sm max-w-[380px] line-clamp- xl:line-clamp-none">
+              Lorem Ipsum is simply dummy text of the printing and typesetting
+              industry. Lorem Ipsum has been the industry's standard dummy text
+              ever since the 1500s, when an unknown printer took a galley of
+              type and scrambled it to make a type specimen book.
+            </p>
+            <p class="text-xl">
+              Created by <span class="font-PlayfairDisplay-Bold">sobhan</span>
+            </p>
+            <!-- social media -->
+            <div class="flex items-center space-x-5">
+              <a href="#" class="inline-block">
+                <svg class="w-6 h-6">
+                  <use href="#facebook"></use>
+                </svg>
+              </a>
+              <a href="#" class="inline-block">
+                <svg class="w-5 h-5">
+                  <use href="#instagram"></use>
+                </svg>
+              </a>
+              <a href="#" class="inline-block">
+                <svg class="w-10 h-10">
+                  <use href="#youtube"></use>
+                </svg>
+              </a>
+              <a href="#" class="inline-block">
+                <svg class="w-7 h-7">
+                  <use href="#twitter"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <!-- about -->
+          <div class="text-white pt-18">
+            <h6 class="footerTitile">About</h6>
+            <ul class="mt-[55px] space-y-4 child:hover:underline child:w-fit">
+              <li>
+                <a href="#" class="text-lg">Menu</a>
+              </li>
+              <li>
+                <a href="#" class="text-lg">Features</a>
+              </li>
+              <li>
+                <a href="#" class="text-lg">News & Blogs</a>
+              </li>
+              <li>
+                <a href="#" class="text-lg">Help & Supports</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Company -->
+          <div class="text-white pt-18">
+            <h6 class="footerTitile">Company</h6>
+            <ul class="mt-[55px] space-y-4 child:hover:underline child:w-fit">
+              <li>
+                <a href="#" class="text-lg">How we work</a>
+              </li>
+              <li>
+                <a href="#" class="text-lg">Terms of service</a>
+              </li>
+              <li>
+                <a href="#" class="text-lg">Pricing</a>
+              </li>
+              <li>
+                <a href="#" class="text-lg">FAQ</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Contact us -->
+          <div class="text-white pt-18">
+            <h6 class="footerTitile">Contact Us</h6>
+            <div class="text-lg mt-[30px] space-y-4">
+              <p class="max-w-[332px]">
+                Akshya Nagar 1st Block 1st Cross, Rammurthy nagar,
+                Bangalore-560016
+              </p>
+              <p>+1 202-918-2132</p>
+              <p>beanscene@mail.com</p>
+              <p>www.beanscene.com</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </footer>
+    <script src="script/app.js"></script>
+  </body>
+</html>
